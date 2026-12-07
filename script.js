@@ -216,3 +216,49 @@ document.addEventListener('DOMContentLoaded', function() {
         }).mask(document.getElementById('valor'));
     }
 });
+
+// Controle do campo Serviço Prestado
+document.addEventListener("DOMContentLoaded", function () {
+    const campoServico = document.getElementById("servico");
+    const contadorServico = document.getElementById("contador-servico");
+    const limite = campoServico.maxLength;
+    const alturaMinima = campoServico.offsetHeight;
+
+    function atualizarCampoServico() {
+        const quantidade = campoServico.value.length;
+
+        // Atualiza o contador de caracteres
+        contadorServico.textContent = `${quantidade}/${limite}`;
+
+        // Atualiza a sinalização visual
+        contadorServico.classList.toggle(
+            "alerta",
+            quantidade >= limite * 0.8 && quantidade < limite
+        );
+
+        contadorServico.classList.toggle(
+            "limite",
+            quantidade >= limite
+        );
+
+        // Ajusta automaticamente a altura do campo
+        campoServico.style.height = "auto";
+        const altura = Math.max(
+            alturaMinima,
+            campoServico.scrollHeight +
+            campoServico.offsetHeight -
+            campoServico.clientHeight
+        );
+
+        campoServico.style.height = `${altura}px`;
+    }
+
+    // Monitora as alterações no campo
+    campoServico.addEventListener("input", atualizarCampoServico);
+
+    // Recalcula a altura ao redimensionar a janela
+    window.addEventListener("resize", atualizarCampoServico);
+
+    // Inicializa o campo
+    atualizarCampoServico();
+});

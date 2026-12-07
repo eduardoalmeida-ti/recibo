@@ -11,7 +11,7 @@ body {
     border-radius: 8px;
     max-width: 500px;
     margin: auto;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
@@ -30,9 +30,11 @@ form span {
     margin-bottom: 5px;
 }
 
+/* Estilização dos campos do formulário */
 input[type="text"],
 input[type="date"],
-input[type="file"] {
+input[type="file"],
+textarea {
     width: 100%;
     padding: 8px;
     box-sizing: border-box;
@@ -40,17 +42,48 @@ input[type="file"] {
     border-radius: 4px;
 }
 
-button {
-  width: 100%;
-  padding: 10px;
-  background-color: #007BFF;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
+/* Campo de descrição do serviço */
+#servico {
+    display: block;
+    font-family: inherit;
+    font-size: 13.3333px;
+    line-height: 1.5;
+    resize: none;
+    overflow-y: hidden;
 }
 
-/*.button-group */button:hover {
+/* Contador de caracteres */
+.contador-caracteres {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: normal;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Contador próximo do limite */
+.contador-caracteres.alerta {
+    color: #d97706;
+}
+
+/* Contador no limite máximo */
+.contador-caracteres.limite {
+    color: #dc2626;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/*.button-group */
+button:hover {
     background-color: #0056b3;
 }
