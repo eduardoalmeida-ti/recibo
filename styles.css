@@ -72,6 +72,25 @@ textarea {
     color: #dc2626;
 }
 
+/* Mensagem de capacidade física do recibo */
+.capacidade-recibo {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #dc2626;
+    margin-top: 4px;
+}
+
+/* Remove o espaçamento quando não há aviso */
+.capacidade-recibo:empty {
+    margin-top: 0;
+}
+
+/* Campo de serviço com limite físico atingido */
+#servico.limite-fisico {
+    border-color: #dc2626;
+}
+
 button {
     width: 100%;
     padding: 10px;
